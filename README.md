@@ -35,6 +35,8 @@ $env:KMA_SERVICE_KEY='YOUR_NEW_SERVICE_KEY'
 export WEATHER_SERVER_URL='http://127.0.0.1:5000/update_weather_data'
 ```
 
+allbase 서버에서 `ALLBASE_API_TOKEN`을 켰다면 같은 값을 `ALLBASE_API_TOKEN` 환경변수로 설정하세요. 그러면 `X-Allbase-Token` 헤더를 붙여 보냅니다(설정하지 않으면 헤더 없이 보냅니다).
+
 ## 주요 의존성
 
 실행에 필요한 패키지는 `requirements.txt`에 있습니다(`RPi.GPIO`는 Raspberry Pi(ARM)에서만 설치됩니다).
