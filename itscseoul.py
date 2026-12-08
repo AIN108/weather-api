@@ -33,6 +33,9 @@ server_url = os.getenv(
     "WEATHER_SERVER_URL",
     "http://192.168.43.93:5000/update_weather_data",
 )
+# allbase 서버에서 ALLBASE_API_TOKEN을 켰을 때만 같은 값을 설정한다. 비어 있으면 헤더를 보내지 않는다.
+allbase_token = os.getenv("ALLBASE_API_TOKEN")
+server_headers = {"X-Allbase-Token": allbase_token} if allbase_token else None
 
 
 def interpret_sky_and_pty(sky, pty):
@@ -151,7 +154,7 @@ def get_weather():
     }
 
     try:
-        post_response = requests.post(server_url, json=data, timeout=15)
+        post_response = requests.post(server_url, json=data, headers=server_headers, timeout=15)
         if post_response.status_code == 200:
             print("서버로 데이터 전송 성공:", data)
         else:
