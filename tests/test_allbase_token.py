@@ -34,3 +34,18 @@ def test_no_token_header_without_env(run_script, monkeypatch, value):
         monkeypatch.setenv("ALLBASE_API_TOKEN", value)
     call = _capture_post(run_script, monkeypatch)
     assert "X-Allbase-Token" not in (call.get("headers") or {})
+
+
+@pytest.mark.parametrize("value", ["  test-token  ", "test-token\n", "\ttest-token\r\n"])
+def test_token_is_stripped(run_script, monkeypatch, value):
+    # 셸·파일에서 읽은 값에 붙은 앞뒤 공백·줄바꿈은 제거한다 (줄바꿈이 있으면 requests가 InvalidHeader를 냄)
+    monkeypatch.setenv("ALLBASE_API_TOKEN", value)
+    call = _capture_post(run_script, monkeypatch)
+    assert call["headers"] == {"X-Allbase-Token": "test-token"}
+
+
+@pytest.mark.parametrize("value", [" ", "\n", " \t \r\n"])
+def test_whitespace_only_token_is_treated_as_unset(run_script, monkeypatch, value):
+    monkeypatch.setenv("ALLBASE_API_TOKEN", value)
+    call = _capture_post(run_script, monkeypatch)
+    assert "X-Allbase-Token" not in (call.get("headers") or {})

@@ -33,8 +33,9 @@ server_url = os.getenv(
     "WEATHER_SERVER_URL",
     "http://192.168.43.93:5000/update_weather_data",
 )
-# allbase 서버에서 ALLBASE_API_TOKEN을 켰을 때만 같은 값을 설정한다. 비어 있으면 헤더를 보내지 않는다.
-allbase_token = os.getenv("ALLBASE_API_TOKEN")
+# allbase 서버에서 ALLBASE_API_TOKEN을 켰을 때만 같은 값을 설정한다. 앞뒤 공백·줄바꿈은 제거하고,
+# 비어 있거나 공백뿐이면 헤더를 보내지 않는다.
+allbase_token = (os.getenv("ALLBASE_API_TOKEN") or "").strip()
 server_headers = {"X-Allbase-Token": allbase_token} if allbase_token else None
 
 
